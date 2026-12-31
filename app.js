@@ -168,7 +168,7 @@ function renderCurrentQuestion() {
     const letters = ['A', 'B', 'C', 'D'];
     inputHtml = `
       <div class="options-grid" id="optionsGrid">
-        ${q.options
+        ${shuffleOptions(q.options)
           .map(
             (opt, idx) => `
           <button class="option-btn" data-val="${opt}">
@@ -494,7 +494,7 @@ function generatePrintSheet(withAnswers) {
     .map((q, idx) => {
       let body = '';
       if (q.type === 'choice') {
-        body = `<div class="print-options">${q.options.map((o, i) => `<div>${letters[i]}. ${o}</div>`).join('')}</div>`;
+        body = `<div class="print-options">${shuffleOptions(q.options).map((o, i) => `<div>${letters[i]}. ${o}</div>`).join('')}</div>`;
       } else if (q.type === 'fraction') {
         body = `<div class="print-blank">答：_______ / _______</div>`;
       } else if (q.type === 'div_rem') {
