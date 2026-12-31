@@ -1,5 +1,15 @@
 import { QUESTIONS, STRAND_META } from './questions.js';
 
+
+function shuffleOptions(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 const STORAGE_KEYS = {
   stars: 'ahho_p2_stars',
   streak: 'ahho_p2_streak',
